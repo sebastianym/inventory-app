@@ -1,3 +1,5 @@
+/** @jest-config-loader ts-node */
+
 import type { Config } from 'jest'
 import nextJest from 'next/jest.js'
 
@@ -8,7 +10,7 @@ const createJestConfig = nextJest({
 const config: Config = {
   coverageProvider: 'v8',
   testEnvironment: 'jsdom',
-  setupFilesAfterFramework: ['<rootDir>/jest.setup.ts'],
+  setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
 }
 
 export default createJestConfig(config)
