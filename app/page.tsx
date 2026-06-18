@@ -1,9 +1,9 @@
-import Image from "next/image";
+import InventoryDashboard from "@/components/InventoryDashboard";
 
 export default function Home() {
   return (
     <main>
-      <h1>Inventory App</h1>
+      <InventoryDashboard />
     </main>
   );
 }

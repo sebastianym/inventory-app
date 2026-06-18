@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "name": "Auto Generate Tests",
+  "description": "Automatically generates corresponding test files whenever a new source file is created in the project. Analyzes the new file's exports and creates a test file with relevant test cases using Jest and React Testing Library.",
+  "version": "1",
+  "when": {
+    "type": "fileCreated",
+    "patterns": [
+      "src/**/*.ts",
+      "src/**/*.tsx"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A new file was just created. Read its contents and generate a corresponding test file next to it (or in a __tests__/ directory at the same level). Use Jest with React Testing Library for component files (.tsx) and plain Jest for utility/logic files (.ts). Follow the project conventions: use @/* path aliases, no `any` types, mock external dependencies, and write comments in English. Skip test generation if the file is itself a test file (*.test.ts/tsx) or a type definition file (types/)."
+  }
+}
